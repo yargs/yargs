@@ -1,7 +1,7 @@
 on:
   push:
     branches:
-      - 19.x.x # also have alpha configuration in release-please-config.json
+      - 19.x.x # also have alpha configuration in release-please-config.json, and "--tag next" in publish below
   workflow_dispatch:
 name: release-please
 permissions: {}
