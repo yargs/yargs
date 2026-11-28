@@ -2,6 +2,38 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [19.0.0-alpha.0](https://github.com/yargs/yargs/compare/v18.2.0...v19.0.0-alpha.0) (2026-11-28)
+
+
+### ⚠ BREAKING CHANGES
+
+* drop node 20, minimum node.js versions now ^22.12.0 || >=24 ([#2650](https://github.com/yargs/yargs/issues/2650))
+* platform shim has new method `getProcessArgvUserArgs()`
+* yargs factory function defaults to using command-line user arguments  ([#2651](https://github.com/yargs/yargs/issues/2651))
+
+### Features
+
+* platform shim has new method `getProcessArgvUserArgs()` ([2d0d1b4](https://github.com/yargs/yargs/commit/2d0d1b46df24de26e8b790a48781770c1dd2777c))
+* yargs factory function defaults to using command-line user arguments  ([#2651](https://github.com/yargs/yargs/issues/2651)) ([2d0d1b4](https://github.com/yargs/yargs/commit/2d0d1b46df24de26e8b790a48781770c1dd2777c))
+
+
+### Bug Fixes
+
+* complete negated boolean options ([#2572](https://github.com/yargs/yargs/issues/2572)) ([fe733ba](https://github.com/yargs/yargs/commit/fe733ba76094c0e9317913c2387fe193d1e23d01))
+* dedupe choices on multiple calls ([#2590](https://github.com/yargs/yargs/issues/2590)) ([8021675](https://github.com/yargs/yargs/commit/8021675da05763e13d9744aef953be65c0fd878f))
+* make showHidden(false) permanently hide hidden options ([#2583](https://github.com/yargs/yargs/issues/2583)) ([68bc734](https://github.com/yargs/yargs/commit/68bc734db6e1071830e8df6938236f86ff889329))
+* replace every $1 in demandCommand min/max messages ([#2556](https://github.com/yargs/yargs/issues/2556)) ([8764a26](https://github.com/yargs/yargs/commit/8764a2620fde59c5475301cb5b12eefeadfa0f4c))
+
+
+### Miscellaneous Chores
+
+* release 19.0.0-alpha.0 ([62b053c](https://github.com/yargs/yargs/commit/62b053cf480e2a4c7e814311f500cfc503a822f2))
+
+
+### Build System
+
+* drop node 20, minimum node.js versions now ^22.12.0 || &gt;=24 ([#2650](https://github.com/yargs/yargs/issues/2650)) ([c17aa95](https://github.com/yargs/yargs/commit/c17aa951c922db6e6c17de050e01f5fd870bdfd5))
+
 ## [18.2.0](https://github.com/yargs/yargs/compare/v18.1.0...v18.2.0) (2026-09-20)
 
 
