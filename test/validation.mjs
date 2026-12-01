@@ -1318,6 +1318,27 @@ describe('validation tests', () => {
     });
   });
 
+  describe('conflicting', () => {
+    for (const key of [
+      'constructor',
+      'toString',
+      'valueOf',
+      'hasOwnProperty',
+    ]) {
+      it(`parses an argument named ${key} without conflicting entries`, () => {
+        const argv = yargs([`--${key}`, 'x']).parse();
+        argv[key].should.equal('x');
+      });
+    }
+
+    it('ignores inherited properties when conflicting entries are configured', () => {
+      const argv = yargs(['--constructor', 'x'])
+        .conflicts('name', 'surname')
+        .parse();
+      argv.constructor.should.equal('x');
+    });
+  });
+
   describe('strictOptions', () => {
     it('succeeds if option is known and command is unknown', done => {
       yargs()

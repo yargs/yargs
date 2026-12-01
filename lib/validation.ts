@@ -375,7 +375,7 @@ export function validation(
     }
   };
 
-  let conflicting: Dictionary<(string | undefined)[]> = {};
+  let conflicting: Dictionary<(string | undefined)[]> = Object.create(null);
   self.conflicts = function conflicts(key, value) {
     argsert('<string|object> [array|string]', [key, value], arguments.length);
 
