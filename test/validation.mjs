@@ -265,6 +265,14 @@ describe('validation tests', () => {
   });
 
   describe('conflicts', () => {
+    // https://github.com/yargs/yargs/issues/2623
+    it('does not crash when argv includes Object.prototype keys like constructor', () => {
+      const argv = yargs([])
+        .parse(['--constructor', 'x', '--toString', 'y']);
+      expect(argv.constructor).to.equal('x');
+      expect(argv.toString).to.equal('y');
+    });
+
     it('fails if both arguments are supplied', done => {
       yargs(['-f', '-b'])
         .conflicts('f', 'b')
