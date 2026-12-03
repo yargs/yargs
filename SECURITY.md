@@ -2,8 +2,8 @@
 
 ## Reporting a Vulnerability
 
-To report a security vulnerability, please use the
-[Tidelift security contact](https://tidelift.com/security).
-Tidelift will coordinate the fix and disclosure.
+Please report security issues privately. Do not open a public issue or pull request.
 
-Please do not report security vulnerabilities through public GitHub issues or pull requests.
+To report a security issue, use GitHub to [report a vulnerability](https://github.com/yargs/yargs/security/advisories/new), or email <yargs-security@ruru.gen.nz>.
+
+We will acknowledge your report and coordinate a fix and disclosure with you.
