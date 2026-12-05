@@ -476,7 +476,7 @@ export class YargsInstance {
 
     this.describe(
       key,
-      msg || this.#usage.deferY18nLookup('Path to JSON config file')
+      msg || this.#usage.deferY18nLookup('Path to config file')
     );
     (Array.isArray(key) ? key : [key]).forEach(k => {
       this.#options.config[k] = parseFn || true;

@@ -925,7 +925,7 @@ describe('validation tests', () => {
         .split(/\n+/)
         .should.deep.equal([
           'Options:',
-          '  --settings  Path to JSON config file',
+          '  --settings  Path to config file',
           '  --help      Show help  [boolean]',
         ]);
     });
@@ -945,7 +945,7 @@ describe('validation tests', () => {
         .split(/\n+/)
         .should.deep.equal([
           'Options:',
-          '  --config  Path to JSON config file',
+          '  --config  Path to config file',
           '  --help    Show help  [boolean]',
         ]);
     });
