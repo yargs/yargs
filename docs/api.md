@@ -464,7 +464,32 @@ const argv = yargs(hideBin(process.argv))
 
 Tells the parser that if the option specified by `key` is passed in, it
 should be interpreted as a path to a configuration file. By default the file is loaded
-and parsed using `require()`, and its properties are set as arguments. A JSON file needs to end in `.json` to be interpreted correctly.
+and parsed using `require()`, and its properties are set as arguments. A filename ending in `.json` is parsed as JSON,
+any other file is executed as JavaScript.
+
+Example config files: `my-config.json`
+
+```json
+{
+  "foo": "FOO"
+}
+```
+
+```javascript
+// my-config.cjs
+module.exports = {
+    "foo": "FOO"
+}
+```
+
+```javascript
+// my-config.mjs
+const config = {
+    "foo": "FOO"
+}
+export default config;
+export {config as 'module.exports'}; // for require
+```
 
 If invoked without parameters, `.config()` will make `--config` the option to pass the configuration file.
 
