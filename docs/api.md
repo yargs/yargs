@@ -463,19 +463,18 @@ const argv = yargs(hideBin(process.argv))
 ---------------
 
 Tells the parser that if the option specified by `key` is passed in, it
-should be interpreted as a path to a JSON config file. The file is loaded
-and parsed, and its properties are set as arguments. Because the file is
-loaded using Node's require(), the filename MUST end in `.json` to be
-interpreted correctly.
+should be interpreted as a path to a configuration file. By default the file is loaded
+and parsed using `require()`, and its properties are set as arguments. A JSON file needs to end in `.json` to be interpreted correctly.
 
-If invoked without parameters, `.config()` will make `--config` the option to pass the JSON config file.
+If invoked without parameters, `.config()` will make `--config` the option to pass the configuration file.
 
 An optional `description` can be provided to customize the config (`key`) option
 in the usage string.
 
 An optional `parseFn` can be used to provide a custom parser. The parsing
 function must be synchronous, and should return an object containing
-key value pairs or an error.
+key value pairs or an error. This example parses the file as JSON
+whatever the filename:
 
 ```js
 import yargs from 'yargs';
@@ -508,7 +507,7 @@ $ node test.js
 `config` and `pkgConf` can provide the `extends` keyword to
 indicate that configuration should inherit from another location.
 
-The value of extends can be either a relative or absolute path to a JSON
+The value of extends can be either a relative or absolute path to a
 configuration file, e.g.,
 
 ```js
