@@ -888,7 +888,7 @@ describe('validation tests', () => {
         .alias('z', 'zoom')
         .config('settings')
         .fail(msg => {
-          msg.should.eql('Invalid JSON config file: fake.json');
+          msg.should.eql('Invalid config file: fake.json');
           return done();
         })
         .parse();

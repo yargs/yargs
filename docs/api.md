@@ -1398,7 +1398,7 @@ Valid `opt` keys include:
 - `boolean`: boolean, interpret option as a boolean flag, see [`boolean()`](#boolean)
 - `choices`: value or array of values, limit valid option arguments to a predefined set, see [`choices()`](#choices)
 - `coerce`: function, coerce or transform parsed command line values into another value, see [`coerce()`](#coerce)
-- `config`: boolean, interpret option as a path to a JSON config file, see [`config()`](#config)
+- `config`: boolean, interpret option as a path to a config file, see [`config()`](#config)
 - `configParser`: function, provide a custom config parsing function, see [`config()`](#config)
 - `conflicts`: string or array of strings, require certain keys not to be set, see [`conflicts()`](#conflicts)
 - `count`: boolean, interpret option as a count of boolean flags, see [`count()`](#count)
