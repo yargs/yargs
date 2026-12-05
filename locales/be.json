@@ -38,8 +38,8 @@
   "Argument check failed: %s": "Праверка аргументаў не ўдалася: %s",
   "Implications failed:": "Дадзены аргумент патрабуе наступны дадатковы аргумент:",
   "Not enough arguments following: %s": "Недастаткова наступных аргументаў: %s",
-  "Invalid JSON config file: %s": "Несапраўдны файл канфігурацыі JSON: %s",
-  "Path to JSON config file": "Шлях да файла канфігурацыі JSON",
+  "Invalid JSON config file: %s": "Несапраўдны файл канфігурацыі: %s",
+  "Path to JSON config file": "Шлях да файла канфігурацыі",
   "Show help": "Паказаць дапамогу",
   "Show version number": "Паказаць нумар версіі",
   "Did you mean %s?": "Вы мелі на ўвазе %s?"
