@@ -38,8 +38,8 @@
   "Argument check failed: %s": "ตรวจสอบพบอาร์กิวเมนต์ที่ไม่ถูกต้อง: %s",
   "Implications failed:": "Implications ไม่สำเร็จ:",
   "Not enough arguments following: %s": "ใส่อาร์กิวเมนต์ไม่ครบ: %s",
-  "Invalid JSON config file: %s": "ไฟล์คอนฟิค JSON ไม่ถูกต้อง: %s",
-  "Path to JSON config file": "พาทไฟล์คอนฟิค JSON",
+  "Invalid JSON config file: %s": "ไฟล์คอนฟิคไม่ถูกต้อง: %s",
+  "Path to JSON config file": "พาทไฟล์คอนฟิค",
   "Show help": "ขอความช่วยเหลือ",
   "Show version number": "แสดงตัวเลขเวอร์ชั่น",
   "Did you mean %s?": "คุณหมายถึง %s?"

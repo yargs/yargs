@@ -38,8 +38,8 @@
   "Argument check failed: %s": "Argumente-Check fehlgeschlagen: %s",
   "Implications failed:": "Fehlende abhängige Argumente:",
   "Not enough arguments following: %s": "Nicht genügend Argumente nach: %s",
-  "Invalid JSON config file: %s": "Fehlerhafte JSON-Config Datei: %s",
-  "Path to JSON config file": "Pfad zur JSON-Config Datei",
+  "Invalid JSON config file: %s": "Fehlerhafte Config-Datei: %s",
+  "Path to JSON config file": "Pfad zur Config-Datei",
   "Show help": "Hilfe anzeigen",
   "Show version number": "Version anzeigen",
   "Did you mean %s?": "Meintest du %s?"

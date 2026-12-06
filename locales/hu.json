@@ -38,8 +38,8 @@
   "Argument check failed: %s": "Argumentum ellenőrzés sikertelen: %s",
   "Implications failed:": "Implikációk sikertelenek:",
   "Not enough arguments following: %s": "Nem elég argumentum követi: %s",
-  "Invalid JSON config file: %s": "Érvénytelen JSON konfigurációs file: %s",
-  "Path to JSON config file": "JSON konfigurációs file helye",
+  "Invalid JSON config file: %s": "Érvénytelen konfigurációs file: %s",
+  "Path to JSON config file": "Konfigurációs file helye",
   "Show help": "Súgo megjelenítése",
   "Show version number": "Verziószám megjelenítése",
   "Did you mean %s?": "Erre gondoltál %s?"

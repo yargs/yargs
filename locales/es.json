@@ -38,8 +38,8 @@
   "Argument check failed: %s": "Verificación de argumento ha fallado: %s",
   "Implications failed:": "Implicaciones fallidas:",
   "Not enough arguments following: %s": "No hay suficientes argumentos después de: %s",
-  "Invalid JSON config file: %s": "Archivo de configuración JSON inválido: %s",
-  "Path to JSON config file": "Ruta al archivo de configuración JSON",
+  "Invalid JSON config file: %s": "Archivo de configuración inválido: %s",
+  "Path to JSON config file": "Ruta al archivo de configuración",
   "Show help": "Muestra ayuda",
   "Show version number": "Muestra número de versión",
   "Did you mean %s?": "Quisiste decir %s?"

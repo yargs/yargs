@@ -14,7 +14,7 @@ export function applyExtends(
 
   if (Object.prototype.hasOwnProperty.call(config, 'extends')) {
     if (typeof config.extends !== 'string') return defaultConfig;
-    const isPath = /\.json|\..*rc$/.test(config.extends);
+    const isPath = /(\.json|\.[^./\\]*rc)$/.test(config.extends);
     let pathToDefault: string | null = null;
     if (!isPath) {
       try {

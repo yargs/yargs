@@ -37,8 +37,8 @@
   "Argument check failed: %s": "Argumentsjekk mislyktes: %s",
   "Implications failed:": "Konsekvensene mislyktes:",
   "Not enough arguments following: %s": "Ikke nok følgende argumenter: %s",
-  "Invalid JSON config file: %s": "Ugyldig JSON konfigurasjonsfil: %s",
-  "Path to JSON config file": "Bane til JSON konfigurasjonsfil",
+  "Invalid JSON config file: %s": "Ugyldig konfigurasjonsfil: %s",
+  "Path to JSON config file": "Bane til konfigurasjonsfil",
   "Show help": "Vis hjelp",
   "Show version number": "Vis versjonsnummer"
 }
