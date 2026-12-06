@@ -1458,6 +1458,19 @@ describe('yargs dsl tests', () => {
         argv.c.should.equal(201);
       });
 
+      it('loads a relative extends inside an extended module', () => {
+        const argv = yargs()
+          .config({
+            a: 1,
+            extends: 'yargs-nested-extends',
+          })
+          .parse();
+
+        argv.a.should.equal(1);
+        argv.b.should.equal(2);
+        argv.c.should.equal(3);
+      });
+
       it('ignores an extends key that does not look like a path or module', () => {
         const argv = yargs()
           .config({

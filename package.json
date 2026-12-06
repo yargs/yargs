@@ -64,6 +64,7 @@
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.73.0",
     "which": "^2.0.2",
+    "yargs-nested-extends": "file:./test/fixtures/extends/nested",
     "yargs-test-extends": "^1.0.1"
   },
   "scripts": {
