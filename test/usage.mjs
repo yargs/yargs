@@ -2070,6 +2070,30 @@ describe('usage tests', () => {
       // the leading whitespaces on the first line should not cause indentation to usage string
       r.logs[0].split('\n').should.deep.equal(expected);
     });
+
+    it('should preserve leading whitespace in usage when wrap is specified', () => {
+      const expected = [
+        '    This has leading spaces',
+        '  This has some spaces',
+        '',
+        'Options:',
+        '  --help     Show help         [boolean]',
+        '  --version  Show version number',
+        '                               [boolean]',
+      ];
+
+      const r = checkOutput(() =>
+        yargs('--help')
+          .usage(
+            ['    This has leading spaces', '  This has some spaces'].join('\n')
+          )
+          .wrap(40)
+          .parse()
+      );
+
+      // leading whitespaces should be preserved when wrap is specified
+      r.logs[0].split('\n').should.deep.equal(expected);
+    });
   });
 
   describe('commands', () => {
@@ -5009,5 +5033,24 @@ describe('usage tests', () => {
       .replace(/\s+/g, ' ')
       .trim()
       .should.equal('--arg Old description [string] [default: "new"]');
+  });
+
+  // https://github.com/yargs/yargs/issues/2000
+  it('preserves leading whitespace in usage text when wrapping', () => {
+    const r = checkOutput(() =>
+      yargs('--help')
+        .usage(
+          '    This has leading spaces\n  This has some spaces\nNo leading spaces'
+        )
+        .option('test', {describe: 'Test option'})
+        .wrap(40)
+        .parse()
+    );
+    r.should.have.property('logs').with.length(1);
+    const lines = r.logs[0].split('\n');
+    // Find the usage lines (they should be at the beginning)
+    lines[0].should.equal('    This has leading spaces');
+    lines[1].should.equal('  This has some spaces');
+    lines[2].should.equal('No leading spaces');
   });
 });
