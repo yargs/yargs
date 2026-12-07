@@ -262,6 +262,26 @@ describe('validation tests', () => {
         })
         .parse();
     });
+
+    it('enforces implies when an option shares an Object.prototype property name', () => {
+      const pass = yargs(['--constructor', '1', '--foo', '2'])
+        .implies('constructor', 'foo')
+        .fail(msg => {
+          expect.fail(msg);
+        })
+        .parse();
+      expect(pass.constructor).to.equal(1);
+      expect(pass.foo).to.equal(2);
+
+      let failMsg = '';
+      yargs(['--constructor', '1'])
+        .implies('constructor', 'foo')
+        .fail(msg => {
+          failMsg = msg;
+        })
+        .parse();
+      failMsg.should.match(implicationsFailedPattern);
+    });
   });
 
   describe('conflicts', () => {
@@ -433,6 +453,55 @@ describe('validation tests', () => {
       } finally {
         loadLocale('en_US.UTF-8');
       }
+    });
+
+    it('handles Object.prototype property names without crashing', () => {
+      for (const flag of [
+        'constructor',
+        'toString',
+        'valueOf',
+        'hasOwnProperty',
+      ]) {
+        const argv = yargs([`--${flag}`, 'x'])
+          .fail(msg => {
+            expect.fail(msg);
+          })
+          .parse();
+        expect(Object.prototype.hasOwnProperty.call(argv, flag)).to.equal(true);
+        expect(argv[flag]).to.equal('x');
+      }
+    });
+
+    it('enforces conflicts when an option shares an Object.prototype property name', () => {
+      const pass = yargs(['--foo', '1'])
+        .conflicts('foo', 'constructor')
+        .fail(msg => {
+          expect.fail(msg);
+        })
+        .parse();
+      expect(pass.foo).to.equal(1);
+
+      let failMsg = '';
+      yargs(['--foo', '1', '--constructor', '2'])
+        .conflicts('foo', 'constructor')
+        .fail(msg => {
+          failMsg = msg;
+        })
+        .parse();
+      expect(failMsg).to.equal(
+        'Arguments foo and constructor are mutually exclusive'
+      );
+
+      let reverseFailMsg = '';
+      yargs(['--constructor', '1', '--foo', '2'])
+        .conflicts('constructor', 'foo')
+        .fail(msg => {
+          reverseFailMsg = msg;
+        })
+        .parse();
+      expect(reverseFailMsg).to.equal(
+        'Arguments constructor and foo are mutually exclusive'
+      );
     });
   });
 
