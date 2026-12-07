@@ -262,6 +262,26 @@ describe('validation tests', () => {
         })
         .parse();
     });
+
+    it('supports Object.prototype property names in implies', () => {
+      let failMsg = null;
+      yargs(['--constructor', 'x'])
+        .implies('constructor', 'foo')
+        .fail(msg => {
+          failMsg = msg;
+        })
+        .parse();
+      expect(failMsg).to.match(implicationsFailedPattern);
+
+      const argv = yargs(['--constructor', 'x', '--foo', 'y'])
+        .implies('constructor', 'foo')
+        .fail(() => {
+          expect.fail();
+        })
+        .parse();
+      expect(argv.constructor).to.equal('x');
+      expect(argv.foo).to.equal('y');
+    });
   });
 
   describe('conflicts', () => {
@@ -433,6 +453,100 @@ describe('validation tests', () => {
       } finally {
         loadLocale('en_US.UTF-8');
       }
+    });
+
+    // Addresses: https://github.com/yargs/yargs/issues/2623
+    it('does not crash when parsing flags named after Object.prototype properties', () => {
+      for (const flag of [
+        'constructor',
+        'toString',
+        'valueOf',
+        'hasOwnProperty',
+      ]) {
+        const argv = yargs([`--${flag}`, 'x']).parse();
+        expect(argv[flag]).to.equal('x');
+      }
+    });
+
+    it('supports conflicts configured on Object.prototype property names', () => {
+      let failMsg = null;
+      yargs(['--constructor', 'x', '--foo', 'y'])
+        .conflicts('constructor', 'foo')
+        .fail(msg => {
+          failMsg = msg;
+        })
+        .parse();
+      expect(failMsg).to.equal(
+        'Arguments constructor and foo are mutually exclusive'
+      );
+
+      const argvOnlyFoo = yargs(['--foo', 'y'])
+        .conflicts('foo', 'constructor')
+        .fail(() => {
+          expect.fail();
+        })
+        .parse();
+      expect(argvOnlyFoo.foo).to.equal('y');
+
+      const argvOnlyConstructor = yargs(['--constructor', 'x'])
+        .conflicts('constructor', 'foo')
+        .fail(() => {
+          expect.fail();
+        })
+        .parse();
+      expect(argvOnlyConstructor.constructor).to.equal('x');
+    });
+
+    it('does not report false conflicts on Object.prototype property names with strip-dashed', () => {
+      const argv1 = yargs(['--foo', 'y'])
+        .parserConfiguration({'strip-dashed': true})
+        .conflicts('foo', 'toString')
+        .fail(() => {
+          expect.fail();
+        })
+        .parse();
+      expect(argv1.foo).to.equal('y');
+
+      const argv2 = yargs(['--foo', 'y'])
+        .parserConfiguration({'strip-dashed': true})
+        .conflicts('toString', 'foo')
+        .fail(() => {
+          expect.fail();
+        })
+        .parse();
+      expect(argv2.foo).to.equal('y');
+    });
+
+    it('handles Object.prototype property names in subcommands after reset', () => {
+      let handledArgv = null;
+      yargs(['cmd', '--constructor', 'x'])
+        .command(
+          'cmd',
+          'run cmd',
+          () => {},
+          argv => {
+            handledArgv = argv;
+          }
+        )
+        .parse();
+      expect(handledArgv.constructor).to.equal('x');
+
+      let failMsg = null;
+      yargs(['cmd', '--constructor', 'x', '--foo', 'y'])
+        .conflicts('constructor', 'foo')
+        .command(
+          'cmd',
+          'run cmd',
+          () => {},
+          () => {}
+        )
+        .fail(msg => {
+          failMsg = msg;
+        })
+        .parse();
+      expect(failMsg).to.equal(
+        'Arguments constructor and foo are mutually exclusive'
+      );
     });
   });
 

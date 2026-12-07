@@ -261,7 +261,7 @@ export function validation(
   // validate arguments limited to enumerated choices
   self.limitedChoices = function limitedChoices(argv) {
     const options = yargs.getOptions();
-    const invalid: Dictionary<any[]> = {};
+    const invalid: Dictionary<any[]> = Object.create(null);
 
     if (!Object.keys(options.choices).length) return;
 
@@ -299,7 +299,7 @@ export function validation(
   };
 
   // check implications, argument foo implies => argument bar.
-  let implied: Dictionary<KeyOrPos[]> = {};
+  let implied: Dictionary<KeyOrPos[]> = Object.create(null);
   self.implies = function implies(key, value) {
     argsert(
       '<string|object> [array|number|string]',
@@ -313,7 +313,7 @@ export function validation(
       });
     } else {
       yargs.global(key);
-      if (!implied[key]) {
+      if (!Object.prototype.hasOwnProperty.call(implied, key)) {
         implied[key] = [];
       }
       if (Array.isArray(value)) {
@@ -375,7 +375,7 @@ export function validation(
     }
   };
 
-  let conflicting: Dictionary<(string | undefined)[]> = {};
+  let conflicting: Dictionary<(string | undefined)[]> = Object.create(null);
   self.conflicts = function conflicts(key, value) {
     argsert('<string|object> [array|string]', [key, value], arguments.length);
 
@@ -385,7 +385,7 @@ export function validation(
       });
     } else {
       yargs.global(key);
-      if (!conflicting[key]) {
+      if (!Object.prototype.hasOwnProperty.call(conflicting, key)) {
         conflicting[key] = [];
       }
       if (Array.isArray(value)) {
@@ -399,11 +399,16 @@ export function validation(
 
   self.conflicting = function conflictingFn(argv) {
     Object.keys(argv).forEach(key => {
-      if (conflicting[key]) {
+      if (Object.prototype.hasOwnProperty.call(conflicting, key)) {
         conflicting[key].forEach(value => {
           // we default keys to 'undefined' that have been configured, we should not
           // apply conflicting check unless they are a value other than 'undefined'.
-          if (value && argv[key] !== undefined && argv[value] !== undefined) {
+          if (
+            value &&
+            Object.prototype.hasOwnProperty.call(argv, value) &&
+            argv[key] !== undefined &&
+            argv[value] !== undefined
+          ) {
             usage.fail(
               __('Arguments %s and %s are mutually exclusive', key, value)
             );
@@ -419,6 +424,14 @@ export function validation(
         conflicting[key].forEach(value => {
           if (
             value &&
+            Object.prototype.hasOwnProperty.call(
+              argv,
+              shim.Parser.camelCase(key)
+            ) &&
+            Object.prototype.hasOwnProperty.call(
+              argv,
+              shim.Parser.camelCase(value)
+            ) &&
             argv[shim.Parser.camelCase(key)] !== undefined &&
             argv[shim.Parser.camelCase(value)] !== undefined
           ) {
@@ -452,8 +465,20 @@ export function validation(
   };
 
   self.reset = function reset(localLookup) {
-    implied = objFilter(implied, k => !localLookup[k]);
-    conflicting = objFilter(conflicting, k => !localLookup[k]);
+    implied = Object.assign(
+      Object.create(null),
+      objFilter(
+        implied,
+        k => !Object.prototype.hasOwnProperty.call(localLookup, k)
+      )
+    );
+    conflicting = Object.assign(
+      Object.create(null),
+      objFilter(
+        conflicting,
+        k => !Object.prototype.hasOwnProperty.call(localLookup, k)
+      )
+    );
     return self;
   };
 
