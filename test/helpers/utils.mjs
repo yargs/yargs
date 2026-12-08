@@ -1,8 +1,5 @@
 'use strict';
-import * as HashModule from 'hashish';
 import {format} from 'util';
-
-const Hash = HashModule.default;
 
 // capture terminal output, so that we might
 // assert against it.
@@ -23,7 +20,7 @@ export function checkOutput(f, argv, cb) {
     exit = true;
     exitCode = code;
   };
-  process.env = Hash.merge(process.env, {_: 'node'});
+  process.env = {...process.env, _: 'node'};
   process.argv = argv || ['./usage'];
 
   const errors = [];

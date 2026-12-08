@@ -57,7 +57,6 @@
     "eslint": "^10.15.0",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-n": "^18.5.0",
-    "hashish": "0.0.4",
     "mocha": "^11.7.6",
     "prettier": "^3.10.1",
     "rimraf": "^3.0.2",
