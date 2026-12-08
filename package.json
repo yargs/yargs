@@ -62,7 +62,7 @@
     "rimraf": "^3.0.2",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.73.0",
-    "which": "^2.0.2",
+    "which": "^6.0.1",
     "yargs-test-extends": "^1.0.1"
   },
   "scripts": {
