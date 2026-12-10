@@ -1,6 +1,7 @@
 /* global describe, it */
 
 import {expect} from 'chai';
+import {resolve} from 'path';
 import {applyExtends} from '../helpers/helpers.mjs';
 
 describe('applyExtends', () => {
@@ -21,5 +22,19 @@ describe('applyExtends', () => {
     const conf = applyExtends(polluted, process.cwd(), true);
     expect(conf.polluted).to.equal(undefined);
     expect({}.polluted).to.equal(undefined);
+  });
+
+  it('resolves nested relative extends from a required module config', () => {
+    const conf = applyExtends(
+      {
+        extends: resolve('./test/fixtures/extends/config_cjs.cjs'),
+        d: 301,
+      },
+      process.cwd(),
+      true
+    );
+    expect(conf.c).to.equal(201);
+    expect(conf.d).to.equal(301);
+    expect(conf.b).to.equal(101);
   });
 });
