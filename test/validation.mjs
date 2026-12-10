@@ -1374,5 +1374,19 @@ describe('validation tests', () => {
         expect(err).to.match(/Unknown arguments: cool, awesome/);
       });
     });
+
+    it('does not crash when Object.prototype property names are passed as flags', () => {
+      const argv = yargs([
+        '--constructor',
+        'x',
+        '--toString',
+        'y',
+        '--valueOf',
+        'z',
+      ]).parse();
+      expect(argv.constructor).to.equal('x');
+      expect(argv.toString).to.equal('y');
+      expect(argv.valueOf).to.equal('z');
+    });
   });
 });
