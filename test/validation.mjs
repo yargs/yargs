@@ -414,6 +414,33 @@ describe('validation tests', () => {
         .parse();
     });
 
+    // Regression test for #2623: Object.prototype keys must not be
+    // mistaken for configured conflicts (conflicting[key].forEach crash).
+    for (const flag of [
+      '--constructor',
+      '--toString',
+      '--valueOf',
+      '--hasOwnProperty',
+    ]) {
+      it(`should parse ${flag} without crashing`, () => {
+        const key = flag.slice(2);
+        const argv = yargs([flag]).option(key, {type: 'boolean'}).parse();
+        argv[key].should.equal(true);
+      });
+    }
+
+    it('should still fail when a prototype-named argument conflicts', done => {
+      yargs(['--constructor', '--other'])
+        .conflicts('constructor', 'other')
+        .fail(msg => {
+          msg.should.equal(
+            'Arguments constructor and other are mutually exclusive'
+          );
+          return done();
+        })
+        .parse();
+    });
+
     function loadLocale(locale) {
       process.env.LC_ALL = locale;
     }
