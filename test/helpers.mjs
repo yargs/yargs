@@ -35,6 +35,6 @@ describe('applyExtends', () => {
     );
     expect(conf.c).to.equal(201);
     expect(conf.d).to.equal(301);
-    expect(conf.b).to.equal(101);
+    expect(conf.z).to.equal(15);
   });
 });
