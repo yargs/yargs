@@ -7,6 +7,7 @@ import yargs from '../index.mjs';
 import {expect, should} from 'chai';
 import * as path from 'path';
 import * as fs from 'fs';
+import * as os from 'os';
 import {checkOutput} from './helpers/utils.mjs';
 import {hideBin} from '../helpers/helpers.mjs';
 import {YError} from '../build/lib/yerror.js';
@@ -1847,6 +1848,26 @@ describe('yargs dsl tests', () => {
       // assert parseArgs and guessVersion lookup (package.json)
       expect(options.configuration['dot-notation']).to.equal(undefined);
       r.logs[0].should.not.equal('9.9.9'); // breaks when yargs gets to this version
+    });
+
+    it('reads package.json from a directory whose name contains a dot', () => {
+      const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'yargs-pkgconf-'));
+      try {
+        const dottedDir = path.join(tmpRoot, 'release.v1');
+        fs.mkdirSync(dottedDir);
+        fs.writeFileSync(
+          path.join(tmpRoot, 'package.json'),
+          JSON.stringify({settings: {picked: 'parent'}})
+        );
+        fs.writeFileSync(
+          path.join(dottedDir, 'package.json'),
+          JSON.stringify({settings: {picked: 'child'}})
+        );
+        const argv = yargs([]).pkgConf('settings', dottedDir).parseSync();
+        expect(argv.picked).to.equal('child');
+      } finally {
+        fs.rmSync(tmpRoot, {recursive: true, force: true});
+      }
     });
 
     it('gracefully handles a missing package.json', function () {

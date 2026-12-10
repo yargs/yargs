@@ -1630,7 +1630,16 @@ export class YargsInstance {
     try {
       let startDir = rootPath || this.#shim.mainFilename;
       // If a file path is provided for root, remove the file and keep path.
-      if (this.#shim.path.extname(startDir)) {
+      // Check readdirSync first so directories whose names contain a dot
+      // (e.g. `release.v1`) are not mistaken for files via extname().
+      let dirHasPackageJson = false;
+      try {
+        dirHasPackageJson =
+          this.#shim.readdirSync(startDir).includes('package.json');
+      } catch (_noop) {
+        dirHasPackageJson = false;
+      }
+      if (!dirHasPackageJson && this.#shim.path.extname(startDir)) {
         startDir = this.#shim.path.dirname(startDir);
       }
 
