@@ -313,7 +313,7 @@ export function validation(
       });
     } else {
       yargs.global(key);
-      if (!implied[key]) {
+      if (!Object.prototype.hasOwnProperty.call(implied, key)) {
         implied[key] = [];
       }
       if (Array.isArray(value)) {
@@ -385,7 +385,7 @@ export function validation(
       });
     } else {
       yargs.global(key);
-      if (!conflicting[key]) {
+      if (!Object.prototype.hasOwnProperty.call(conflicting, key)) {
         conflicting[key] = [];
       }
       if (Array.isArray(value)) {
@@ -399,7 +399,7 @@ export function validation(
 
   self.conflicting = function conflictingFn(argv) {
     Object.keys(argv).forEach(key => {
-      if (conflicting[key]) {
+      if (Object.prototype.hasOwnProperty.call(conflicting, key)) {
         conflicting[key].forEach(value => {
           // we default keys to 'undefined' that have been configured, we should not
           // apply conflicting check unless they are a value other than 'undefined'.
@@ -452,8 +452,10 @@ export function validation(
   };
 
   self.reset = function reset(localLookup) {
-    implied = objFilter(implied, k => !localLookup[k]);
-    conflicting = objFilter(conflicting, k => !localLookup[k]);
+    const isLocal = (k: PropertyKey) =>
+      Object.prototype.hasOwnProperty.call(localLookup, k);
+    implied = objFilter(implied, k => !isLocal(k));
+    conflicting = objFilter(conflicting, k => !isLocal(k));
     return self;
   };
 
