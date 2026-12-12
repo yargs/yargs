@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [18.2.2](https://github.com/yargs/yargs/compare/v18.2.1...v18.2.2) (2026-12-12)
+
+
+### Bug Fixes
+
+* **browser:** use globalThis instead of window in nextTick shim ([#2669](https://github.com/yargs/yargs/issues/2669)) ([aa68075](https://github.com/yargs/yargs/commit/aa68075f00fc97711b2086151298c911f4bdd203))
+* **validation:** improve handling of Object.prototype properties in implies and conflicts handling ([#2675](https://github.com/yargs/yargs/issues/2675)) ([1341519](https://github.com/yargs/yargs/commit/1341519c0a3755072325e1b70f8fbaedd54c4d5b))
+
 ## [18.2.1](https://github.com/yargs/yargs/compare/v18.2.0...v18.2.1) (2026-12-08)
 
 
