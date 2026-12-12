@@ -262,6 +262,31 @@ describe('validation tests', () => {
         })
         .parse();
     });
+
+    it('enforces implies when key is an Object.prototype property', () => {
+      let failCalled = false;
+      yargs(['--toString'])
+        .implies('toString', 'valueOf')
+        .fail(msg => {
+          failCalled = true;
+          msg.should.match(implicationsFailedPattern);
+        })
+        .parse();
+      failCalled.should.equal(true);
+    });
+
+    it('enforces implies in a subcommand when key is an Object.prototype property', () => {
+      let failCalled = false;
+      yargs(['sub', '--toString'])
+        .implies('toString', 'valueOf')
+        .command('sub', 'subcommand')
+        .fail(msg => {
+          failCalled = true;
+          msg.should.match(implicationsFailedPattern);
+        })
+        .parse();
+      failCalled.should.equal(true);
+    });
   });
 
   describe('conflicts', () => {
@@ -412,6 +437,45 @@ describe('validation tests', () => {
           return done();
         })
         .parse();
+    });
+
+    it('does not fail when argv key is an Object.prototype property and no conflicts are configured', () => {
+      const argv = yargs(['--toString', '--value-of'])
+        .fail(() => {
+          expect.fail();
+        })
+        .parse();
+      expect(argv.toString).to.equal(true);
+      expect(argv.valueOf).to.equal(true);
+    });
+
+    it('enforces conflicts when key is an Object.prototype property', () => {
+      let failCalled = false;
+      yargs(['--toString', '--valueOf'])
+        .conflicts('toString', 'valueOf')
+        .fail(msg => {
+          failCalled = true;
+          msg.should.equal(
+            'Arguments toString and valueOf are mutually exclusive'
+          );
+        })
+        .parse();
+      failCalled.should.equal(true);
+    });
+
+    it('enforces conflicts in a subcommand when key is an Object.prototype property', () => {
+      let failCalled = false;
+      yargs(['sub', '--toString', '--valueOf'])
+        .conflicts('toString', 'valueOf')
+        .command('sub', 'subcommand')
+        .fail(msg => {
+          failCalled = true;
+          msg.should.equal(
+            'Arguments toString and valueOf are mutually exclusive'
+          );
+        })
+        .parse();
+      failCalled.should.equal(true);
     });
 
     function loadLocale(locale) {
