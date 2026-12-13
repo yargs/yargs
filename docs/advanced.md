@@ -178,20 +178,20 @@ starting up the web app
 For complicated commands you can pull the logic into a module. A module
 simply needs to export:
 
-* `exports.command`: string (or array of strings) that executes this command when given on the command line, first string may contain positional args
-* `exports.aliases`: array of strings (or a single string) representing aliases of `exports.command`, positional args defined in an alias are ignored
-* `exports.describe`: string used as the description for the command in help text, use `false` for a hidden command
-* `exports.builder`: object declaring the options the command accepts, or a function accepting and returning a yargs instance
-* `exports.handler`: a function which will be passed the parsed argv.
-* `exports.deprecated`: a boolean (or string) to show deprecation notice.
+* `command`: string (or array of strings) that executes this command when given on the command line, first string may contain positional args
+* `aliases`: array of strings (or a single string) representing aliases of `command`, positional args defined in an alias are ignored
+* `describe`: string used as the description for the command in help text, use `false` for a hidden command
+* `builder`: object declaring the options the command accepts, or a function accepting and returning a yargs instance
+* `handler`: a function which will be passed the parsed argv.
+* `deprecated`: a boolean (or string) to show deprecation notice.
 
 ```js
-// my-module.js
-exports.command = 'get <source> [proxy]'
+// my-module.mjs
+export const command = 'get <source> [proxy]'
 
-exports.describe = 'make a get HTTP request'
+export const describe = 'make a get HTTP request'
 
-exports.builder = {
+export const builder = {
   banana: {
     default: 'cool'
   },
@@ -200,7 +200,7 @@ exports.builder = {
   }
 }
 
-exports.handler = function (argv) {
+export const handler = function (argv) {
   // do something with argv.
 }
 ```
@@ -209,8 +209,9 @@ You then register the module like so:
 
 ```js
 import yargs from 'yargs';
+import * as getCommand from './my-module.mjs';
 import { hideBin } from 'yargs/helpers';
-yargs().command(require('my-module'))
+yargs().command(getCommand)
   .help()
   .parse(hideBin(process.argv));
 ```
@@ -219,8 +220,9 @@ Or if the module does not export `command` and `describe` (or if you just want t
 
 ```js
 import yargs from 'yargs';
+import * as getCommand from './my-module.mjs';
 import { hideBin } from 'yargs/helpers';
-yargs().command('get <source> [proxy]', 'make a get HTTP request', require('my-module'))
+yargs().command('get <source> [proxy]', 'make a get HTTP request', getCommand)
   .help()
   .parse(hideBin(process.argv));
 ```
@@ -231,9 +233,10 @@ If you want to test a command in its entirety you can test it like this:
 
 ```js
 import yargs from 'yargs';
+import * as getCommand from './my-module.mjs';
 it("returns help output", async () => {
   // Initialize parser using the command module
-  const parser = yargs().command(require('./my-command-module')).help();
+  const parser = yargs().command(getCommand).help();
 
   // Run the command module with --help as argument
   const output = await new Promise((resolve) => {
@@ -243,7 +246,7 @@ it("returns help output", async () => {
   });
 
   // Verify the output is correct
-  expect(output).toBe(expect.stringContaining("helpful message"));
+  expect(output).toEqual(expect.stringContaining("make a get HTTP request"));
 });
 ```
 
