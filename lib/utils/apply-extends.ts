@@ -18,7 +18,12 @@ export function applyExtends(
     let pathToDefault: string | null = null;
     if (!isPath) {
       try {
-        pathToDefault = import.meta.resolve(config.extends);
+        // Resolve with the require that loads the module below, so
+        // pathToDefault is a file path rather than a file: URL. Nested
+        // relative extends need a file path to resolve against.
+        pathToDefault = _shim.require.resolve
+          ? _shim.require.resolve(config.extends)
+          : import.meta.resolve(config.extends);
       } catch (_err) {
         // maybe the module uses key for some other reason,
         // err on side of caution.

@@ -1458,6 +1458,27 @@ describe('yargs dsl tests', () => {
         argv.c.should.equal(201);
       });
 
+      it('allows a module to extend a relative path', () => {
+        const modulePath = path.join(
+          process.cwd(),
+          'test',
+          'fixtures',
+          'extends',
+          'module_config.cjs'
+        );
+
+        const argv = yargs()
+          .config({
+            a: 1,
+            extends: modulePath,
+          })
+          .parse();
+
+        argv.a.should.equal(1);
+        argv.c.should.equal(201);
+        argv.z.should.equal(15);
+      });
+
       it('ignores an extends key that does not look like a path or module', () => {
         const argv = yargs()
           .config({
