@@ -103,7 +103,7 @@ const argv = yargs(process.argv.slice(2))
   .alias('v', 'verbose')
   .parse();
 
-VERBOSE_LEVEL = argv.verbose;
+const VERBOSE_LEVEL = argv.verbose;
 
 function WARN() {
   VERBOSE_LEVEL >= 0 && console.log.apply(console, arguments);
