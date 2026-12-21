@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [19.0.0-alpha.1](https://github.com/yargs/yargs/compare/v19.0.0-alpha.0...v19.0.0-alpha.1) (2026-12-21)
+
+
+### Features
+
+* **deps:** update to yargs-parser 23 ([#2689](https://github.com/yargs/yargs/issues/2689)) ([31bf277](https://github.com/yargs/yargs/commit/31bf2774bc65b020087622f9d69d6f19515f0764))
+
 ## [19.0.0-alpha.0](https://github.com/yargs/yargs/compare/v18.2.0...v19.0.0-alpha.0) (2026-11-28)
 
 
