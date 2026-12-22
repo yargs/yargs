@@ -49,7 +49,7 @@ bool.cjs:
 
 ```javascript
 #!/usr/bin/env node
-import yargs from 'yargs';
+const yargs = require('yargs/yargs');
 const argv = yargs(process.argv.slice(2)).parse();
 
 if (argv.s) {
@@ -230,7 +230,7 @@ boolean_single.cjs:
 
 ```javascript
 #!/usr/bin/env node
-import yargs from 'yargs';
+const yargs = require('yargs/yargs');
 var argv = yargs(process.argv.slice(2)).boolean(['r', 'v']).parse();
 console.dir([argv.r, argv.v]);
 console.dir(argv._);
@@ -246,7 +246,7 @@ boolean_double.cjs:
 
 ```javascript
 #!/usr/bin/env node
-import yargs from 'yargs';
+const yargs = require('yargs/yargs');
 const argv = yargs(process.argv.slice(2)).boolean(['x', 'y', 'z']).parse();
 console.dir([argv.x, argv.y, argv.z]);
 console.dir(argv._);
