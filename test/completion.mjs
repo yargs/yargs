@@ -1409,6 +1409,37 @@ describe('Completion', () => {
           .getCompletion(['']);
         completions.should.eql(['foo', 'apple', 'completion']);
       });
+
+      it('resolves completions for a command registered with a builder function', async () => {
+        const completions = await yargs()
+          .command('serve', 'start', y => y.option('port'))
+          .completion()
+          .getCompletion(['serve', '--']);
+        completions.should.eql(['--help', '--version', '--port']);
+      });
+
+      it('invokes callback for a command registered with a builder function', done => {
+        yargs()
+          .command('serve', 'start', y => y.option('port'))
+          .completion()
+          .getCompletion(['serve', '--'], (err, completions) => {
+            if (err) return done(err);
+            completions.should.eql(['--help', '--version', '--port']);
+            done();
+          });
+      });
+
+      it('resolves completions for nested commands registered with builder functions', async () => {
+        const completions = await yargs()
+          .help(false)
+          .version(false)
+          .command('serve', 'start', y =>
+            y.command('dev', 'run dev server', y2 => y2.option('watch'))
+          )
+          .completion()
+          .getCompletion(['serve', 'dev', '--']);
+        completions.should.eql(['--watch']);
+      });
     });
     // See: https://github.com/yargs/yargs/issues/1235
     describe('completion', () => {

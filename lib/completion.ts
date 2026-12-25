@@ -63,7 +63,7 @@ export class Completion implements CompletionInstance {
           this.indexAfterLastReset = i + 1;
           const y = this.yargs.getInternalMethods().reset();
           builder(y, true);
-          return y.argv;
+          return this.getCompletion(args, done);
         }
       }
     }
