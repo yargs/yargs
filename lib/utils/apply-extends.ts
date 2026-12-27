@@ -13,7 +13,7 @@ export function applyExtends(
   let defaultConfig = {};
 
   if (Object.prototype.hasOwnProperty.call(config, 'extends')) {
-    if (typeof config.extends !== 'string') return defaultConfig;
+    if (typeof config.extends !== 'string') return config;
     const isPath = /(\.json|\.[^./\\]*rc)$/.test(config.extends);
     let pathToDefault: string | null = null;
     if (!isPath) {
@@ -31,20 +31,21 @@ export function applyExtends(
     checkForCircularExtends(pathToDefault);
 
     previouslyVisitedConfigs.push(pathToDefault);
-
-    defaultConfig = isPath
-      ? JSON.parse(shim.readFileSync(pathToDefault, 'utf8'))
-      : _shim.require(config.extends);
-    delete config.extends;
-    defaultConfig = applyExtends(
-      defaultConfig,
-      shim.path.dirname(pathToDefault),
-      mergeExtends,
-      shim
-    );
+    try {
+      defaultConfig = isPath
+        ? JSON.parse(shim.readFileSync(pathToDefault, 'utf8'))
+        : _shim.require(config.extends);
+      delete config.extends;
+      defaultConfig = applyExtends(
+        defaultConfig,
+        shim.path.dirname(pathToDefault),
+        mergeExtends,
+        shim
+      );
+    } finally {
+      previouslyVisitedConfigs.pop();
+    }
   }
-
-  previouslyVisitedConfigs = [];
 
   return mergeExtends
     ? mergeDeep(defaultConfig, config)
