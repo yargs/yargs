@@ -337,6 +337,23 @@ describe('validation tests', () => {
         });
     });
 
+    // Addresses: https://github.com/yargs/yargs/issues/2697
+    it('fails only once for non-dashed conflicting arguments when strip-dashed is enabled', () => {
+      const failures = [];
+      yargs(['--foo', '--bar', '--baz-qux'])
+        .parserConfiguration({'strip-dashed': true})
+        .conflicts('foo', ['bar', 'baz-qux'])
+        .fail(msg => {
+          failures.push(msg);
+        })
+        .parse();
+
+      expect(failures).to.deep.equal([
+        'Arguments foo and bar are mutually exclusive',
+        'Arguments foo and baz-qux are mutually exclusive',
+      ]);
+    });
+
     it('should not fail if no conflicting arguments are provided', () => {
       yargs(['-b', '-c'])
         .conflicts('f', ['b', 'c'])

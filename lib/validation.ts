@@ -416,12 +416,12 @@ export function validation(
     // Addresses: https://github.com/yargs/yargs/issues/1952
     if (yargs.getInternalMethods().getParserConfiguration()['strip-dashed']) {
       Object.keys(conflicting).forEach(key => {
+        const camelKey = shim.Parser.camelCase(key);
         conflicting[key].forEach(value => {
-          if (
-            value &&
-            argv[shim.Parser.camelCase(key)] !== undefined &&
-            argv[shim.Parser.camelCase(value)] !== undefined
-          ) {
+          if (!value) return;
+          const camelValue = shim.Parser.camelCase(value);
+          if (camelKey === key && camelValue === value) return;
+          if (argv[camelKey] !== undefined && argv[camelValue] !== undefined) {
             usage.fail(
               __('Arguments %s and %s are mutually exclusive', key, value)
             );
