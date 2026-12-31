@@ -233,7 +233,7 @@ If you want to test a command in its entirety you can test it like this:
 
 ```js
 import yargs from 'yargs';
-import * as myCommand from './my-command-module';
+import * as myCommand from './my-command-module.mjs';
 it("returns help output", async () => {
   // Initialize parser using the command module
   const parser = yargs().command(myCommand).help();
@@ -246,7 +246,7 @@ it("returns help output", async () => {
   });
 
   // Verify the output is correct
-  expect(output).toBe(expect.stringContaining("helpful message"));
+  expect(output).toEqual(expect.stringContaining("helpful message"));
 });
 ```
 
