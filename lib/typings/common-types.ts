@@ -118,6 +118,7 @@ export interface PlatformShim {
     stdColumns: number | null;
   };
   readFileSync: (path: string, encoding: string) => string;
+  statSync?: (path: string) => {isDirectory: () => boolean};
   readdirSync: (
     path: string,
     opts: object

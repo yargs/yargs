@@ -96,6 +96,9 @@ export default {
     stdColumns: columns ?? null,
   },
   readFileSync: Deno.readTextFileSync,
+  statSync: (path: string) => ({
+    isDirectory: () => Deno.statSync(path).isDirectory,
+  }),
   readdirSync: () => {
     return [];
   },

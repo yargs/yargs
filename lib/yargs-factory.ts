@@ -1630,7 +1630,15 @@ export class YargsInstance {
     try {
       let startDir = rootPath || this.#shim.mainFilename;
       // If a file path is provided for root, remove the file and keep path.
-      if (this.#shim.path.extname(startDir)) {
+      // A directory name may also contain a dot (e.g. "release.v1"), so
+      // check the file system when possible and only fall back to the
+      // extension heuristic if the path cannot be stat'ed.
+      let isDirectory = false;
+      try {
+        isDirectory = this.#shim.statSync?.(startDir).isDirectory() ?? false;
+        // eslint-disable-next-line no-empty
+      } catch (_noop) {}
+      if (!isDirectory && this.#shim.path.extname(startDir)) {
         startDir = this.#shim.path.dirname(startDir);
       }
 

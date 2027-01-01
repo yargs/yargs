@@ -1794,6 +1794,15 @@ describe('yargs dsl tests', () => {
       argv.dotNotation.should.equal(false);
     });
 
+    it('allows a cwd directory whose name contains a dot', () => {
+      const argv = yargs('--foo a')
+        .pkgConf('dotted', './test/fixtures/release.v1')
+        .parse();
+
+      argv.foo.should.equal('a');
+      argv.picked.should.equal('child');
+    });
+
     it("doesn't mess up other pkg lookups when cwd is specified", () => {
       const y = yargs('--version')
         .pkgConf('repository', './test/fixtures')
